@@ -10,3 +10,9 @@ Physical gamepad behavior, long-duration heap stability and later police/combat 
 
 Use `VICE_SCENARIO=traffic` for an occupied sedan in a dense group of commuters. The combat scenario uses a fixed sidewalk starting position and checks that multiple pedestrians take damage. The pursuit scenario starts with five stars and checks for six responders. All three scenarios use the normal save reader and Chrome input events. Benchmark setup uses an isolated origin.
 
+## Realism Phase 1
+
+Run `npm ci`, `npm run lint`, `npm test`, `npm run build` and `npm run e2e`. The contact tests run the production bundle at both viewport sizes using WebGL 2. The existing free-roam profile also exercises WebGPU. Set `VICE_EVIDENCE=1` to write JPEGs and matching read-only snapshots under `docs/evidence/phase1/after`. To capture the original behavior, set `VICE_BASELINE` to the original build's origin and run the held-aim and drive-through tests in a disposable browser profile. These baseline paths capture observations before applying the repaired-build assertions.
+
+The controlled scenarios include `VICE_SCENARIO=contact` for two pedestrian impacts and dispatch. The reports record frame percentiles, internal and output dimensions, sampled asset and actor counts, heap estimates, Chrome main-thread task time, GPU utilization samples and Windows power measurements. GPU sampling uses NVIDIA's local CLI and the Windows power probe uses PowerShell 7. Missing probe values are represented as null. [Phase 1 evidence](GAMEPLAY_BUGS.md)
+

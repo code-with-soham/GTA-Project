@@ -1,0 +1,32 @@
+{
+  "url": "https://gta-project-dun.vercel.app",
+  "script": "https://gta-project-dun.vercel.app/assets/index-D5N73t1c.js",
+  "locked": false,
+  "hud": "18:35$250Tab Coral Nine12 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look",
+  "stats": {
+    "fps": 151.51515151518493,
+    "averageFps": 51.66642786492159,
+    "p95Ms": 16.66666603088379,
+    "onePercentLow": 1.316298684432414,
+    "drawCalls": 127,
+    "triangles": 64881,
+    "bodies": 6,
+    "npcs": 22,
+    "chunks": 20,
+    "renderer": "WebGL 2",
+    "scale": 0.86,
+    "geometries": 71,
+    "textures": 13,
+    "combat": {
+      "shots": 0,
+      "hits": 0,
+      "panicked": 0,
+      "down": 0,
+      "affected": 0
+    },
+    "officers": 0,
+    "response": "Patrol",
+    "longTasks": 3,
+    "longestTaskMs": 756
+  }
+}

@@ -29,3 +29,7 @@ Build tools and test runners remain development dependencies. Review the package
 ## Title artwork generation record
 
 The built-in ImageGen tool created the original artwork. The game ships the JPEG at public/assets/art/coast.jpg. The art direction was a wide, unlettered sunset photograph of a fictional coastal skyline, with a graphite 1980s wedge coupe parked on a palm-lined waterfront. The car sits on the right so the title and controls fit on the left. The prompt requested warm reflections, visible tires and rear lights, an unlettered plate and an image free of logos and watermarks.
+
+## Realism Phase 1
+
+The contact repair uses the existing locally authored assets. The before and after JPEGs under docs/evidence/phase1 are Chrome captures of Project Vice made for gameplay review. They are documentation artifacts outside the runtime asset directory. The new pose calculations use the existing Three.js and Rapier dependencies.

@@ -1,4 +1,4 @@
-import type { Dispatch } from "../police/Dispatch";
+import type { Target } from "./hits";
 import { PerspectiveCamera, Ray, Scene, Vector3 } from "three";
 import { weaponById, weapons, fire, reload, type Armory } from "./armory";
 import { firstHit } from "./hits";
@@ -9,6 +9,10 @@ export class Combat {
   private cooldown = 0;
   private loading = 0;
   private feedback = 0;
+  private defeated = false;
+  get down() {
+    return this.hit && this.defeated;
+  }
   private recoil = 0;
   private ray = new Ray();
   private end = new Vector3();
@@ -50,7 +54,8 @@ export class Combat {
     camera: PerspectiveCamera,
     physics: Physics,
     crowd: ReturnType<typeof createPopulation>,
-    dispatch: Dispatch,
+    targets: Target[],
+    applyDamage: (id: number, amount: number) => boolean,
     audio: (group: number) => void,
   ) {
     this.cooldown = Math.max(0, this.cooldown - dt);
@@ -71,12 +76,16 @@ export class Combat {
     this.cooldown = w.interval;
     this.recoil = 0.18;
     audio(w.group);
-    const player = physics.player,
-      targets = [...crowd.targets(), ...dispatch.targets()];
-    const damage = (index: number, amount: number) =>
-      index >= 100
-        ? dispatch.damage(index, amount)
-        : crowd.damage(index, amount);
+    const player = physics.player;
+    let defeated = false;
+    const damage = (target: (typeof targets)[number], amount: number) => {
+      const applied = applyDamage(target.index, amount);
+      if (applied) {
+        target.health = Math.max(0, target.health - amount);
+        defeated ||= target.health === 0;
+      }
+      return applied;
+    };
     let aimPitch = w.capacity ? pitch : 0.015;
     if (w.capacity) {
       this.ray.origin.copy(camera.position);
@@ -91,7 +100,10 @@ export class Combat {
     }
     this.ray.origin.set(player.x, player.y + 1.3, player.z);
     if (w.capacity) {
-      this.end.sub(this.ray.origin).normalize();
+      // Cover between the camera and avatar must never turn the ray backwards.
+      this.end.sub(this.ray.origin);
+      if (this.end.dot(this.ray.direction) <= 0) return false;
+      this.end.normalize();
       yaw = Math.atan2(-this.end.x, -this.end.z);
       aimPitch = Math.asin(-this.end.y);
     }
@@ -109,14 +121,14 @@ export class Combat {
         w.reach,
       );
       const result = firstHit(this.ray, limit, targets);
-      if (result.target && damage(result.target.index, w.power)) struck = true;
+      if (result.target && damage(result.target, w.power)) struck = true;
       this.ray.at(result.distance, this.end);
       if (w.radius) {
         for (const t of targets)
           if (
             t !== result.target &&
             this.end.distanceTo(t.position) < w.radius &&
-            damage(t.index, w.power * 0.7)
+            damage(t, w.power * 0.7)
           )
             struck = true;
       }
@@ -126,7 +138,8 @@ export class Combat {
     crowd.frighten(player.x, player.z, w.capacity ? 34 : 5);
     if (struck) {
       a.hits++;
-      this.feedback = 0.32;
+      this.defeated = defeated;
+      this.feedback = defeated ? 0.65 : 0.22;
     }
     return struck;
   }

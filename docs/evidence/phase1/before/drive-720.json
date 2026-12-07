@@ -1,0 +1,32 @@
+{
+  "url": "https://gta-project-dun.vercel.app",
+  "script": "https://gta-project-dun.vercel.app/assets/index-D5N73t1c.js",
+  "locked": false,
+  "hud": "18:37$250N  0°+PN Ocean DriveF Exit vehicle0KM/H · Marlin GT · 100% condition",
+  "stats": {
+    "fps": 142.85714285714286,
+    "averageFps": 143.97984223714673,
+    "p95Ms": 7.199999809265137,
+    "onePercentLow": 136.98629779067633,
+    "drawCalls": 142,
+    "triangles": 55160,
+    "bodies": 6,
+    "npcs": 22,
+    "chunks": 20,
+    "renderer": "WebGL 2",
+    "scale": 0.86,
+    "geometries": 94,
+    "textures": 18,
+    "combat": {
+      "shots": 0,
+      "hits": 0,
+      "panicked": 0,
+      "down": 0,
+      "affected": 0
+    },
+    "officers": 0,
+    "response": "Patrol",
+    "longTasks": 2,
+    "longestTaskMs": 154
+  }
+}

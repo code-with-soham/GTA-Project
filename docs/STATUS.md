@@ -1,4 +1,10 @@
-# Sandbox upgrade · 6 December 2026
+# Realism Phase 1 · 7 December 2026
+
+On the Vercel baseline, holding aim and pressing fire produced zero shots. Driving through the sidewalk group produced zero injuries. The local repair registered four consecutive hits on the same pedestrian, a settled fall, two independent vehicle contacts and police response. Nearby pedestrians now block the walking capsule. NPC-driven vehicles cause injuries without increasing the player's wanted level.
+
+The production build, TypeScript, lint, 36 unit tests and 28 Chrome checks passed. The checks cover both viewport sizes, pedestrian contact and defeat, save migration, WASTED and BUSTED recovery. The current fall uses constrained angular motion and damped limbs. Full articulated rigid-body ragdolls, the city population overhaul and visual asset work remain on the [realism roadmap](REALISM_ROADMAP.md). [Before and after screenshots](GAMEPLAY_BUGS.md) · [Scenario measurements](PERFORMANCE.md)
+
+## Sandbox upgrade · 6 December 2026
 The original 720p driving benchmark was rerun before changing gameplay. Chrome 158.0.8127.108 on the GTX 1650 recorded 142.29 average FPS, 7.1 ms p95 and 76.34 FPS 1% low over 2,600 m. See [baseline](benchmarks/pre-sandbox-720p.json).
 
 Phase 1 replaces story progression with immediate free roam. Schema v2 migrates old position, cash, outfit, vehicle condition and inventory while removing the parcel, delivery award and mission index. Three slots, import/export, backups and settings remain available. The launcher exposes map, customization, graphics, controls, audio and sandbox codes. The 17-joint GLB is preserved and original photos remain outside public assets. Further milestones follow the sandbox roadmap.

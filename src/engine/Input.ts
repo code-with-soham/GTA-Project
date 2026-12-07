@@ -125,17 +125,19 @@ export class Input {
       { ...options, passive: false },
     );
     canvas.addEventListener(
-      "pointerdown",
+      // Mouse events fire for every button in a chord, including fire while aiming.
+      "mousedown",
       (e) => {
         if (this.paused) return;
         if (e.button === 2) {
           this.aiming = true;
+        } else if (e.button === 0) {
+          this.firing = this.tapped = true;
+          this.dragging = true;
+        } else {
           return;
         }
-        if (e.button !== 0) return;
-        this.firing = this.tapped = true;
         this.activateAudio();
-        this.dragging = true;
         this.canvas.focus({ preventScroll: true });
         if (!document.pointerLockElement && this.canvas.requestPointerLock) {
           try {
@@ -148,7 +150,7 @@ export class Input {
       options,
     );
     window.addEventListener(
-      "pointerup",
+      "mouseup",
       (e) => {
         if (e.button === 2) this.aiming = false;
         if (e.button !== 0) return;
@@ -162,7 +164,11 @@ export class Input {
       (e) => {
         if (
           this.paused ||
-          !(this.dragging || document.pointerLockElement === this.canvas)
+          !(
+            this.dragging ||
+            this.aiming ||
+            document.pointerLockElement === this.canvas
+          )
         )
           return;
         this.lookX += e.movementX;

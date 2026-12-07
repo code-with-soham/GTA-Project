@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "script": "http://127.0.0.1:4173/assets/index-BQjI1H2P.js",
+  "locked": false,
+  "hud": "Pursuit18:37$250N  0°+PN Ocean DriveF Exit vehicle0KM/H · Marlin GT · 100% condition",
+  "stats": {
+    "fps": 144.9275362318726,
+    "averageFps": 143.99711920893895,
+    "p95Ms": 7.199999809265137,
+    "onePercentLow": 136.98629779067633,
+    "drawCalls": 150,
+    "triangles": 55732,
+    "bodies": 12,
+    "npcs": 22,
+    "chunks": 20,
+    "renderer": "WebGL 2",
+    "scale": 0.86,
+    "geometries": 98,
+    "textures": 18,
+    "combat": {
+      "shots": 0,
+      "hits": 0,
+      "panicked": 1,
+      "down": 2,
+      "affected": 2
+    },
+    "position": {
+      "x": 9.5,
+      "z": -2.633039712905884
+    },
+    "people": [
+      {
+        "index": 0,
+        "health": 100,
+        "active": true,
+        "x": -89.5,
+        "z": 0.7289344791105918,
+        "tilt": 0
+      },
+      {
+        "index": 1,
+        "health": 0,
+        "active": false,
+        "x": 9.5,
+        "z": 2.0999999999999943,
+        "tilt": 1.5707963267948966
+      },
+      {
+        "index": 2,
+        "health": 100,
+        "active": true,
+        "x": 70.5,
+        "z": 18.66916591655462,
+        "tilt": 0
+      },
+      {
+        "index": 3,
+        "health": 100,
+        "active": true,
+        "x": 10.9,
+        "z": -3.7350000000000136,
+        "tilt": 0
+      },
+      {
+        "index": 4,
+        "health": 100,
+        "active": true,
+        "x": -9.5,
+        "z": 5.185745802546563,
+        "tilt": 0
+      },
+      {
+        "index": 5,
+        "health": 0,
+        "active": false,
+        "x": 9.1,
+        "z": -1.4499999999999886,
+        "tilt": 1.5707963267948966
+      },
+      {
+        "index": 6,
+        "health": 100,
+        "active": true,
+        "x": -89.5,
+        "z": 13.856233301690509,
+        "tilt": 0
+      },
+      {
+        "index": 7,
+        "health": 100,
+        "active": true,
+        "x": 9.5,
+        "z": 50.615859891076866,
+        "tilt": 0
+      },
+      {
+        "index": 8,
+        "health": 100,
+        "active": true,
+        "x": 70.5,
+        "z": 30.921055204678964,
+        "tilt": 0
+      }
+    ],
+    "contacts": {
+      "player": 2,
+      "traffic": 0,
+      "speedBefore": 11.77932071685792,
+      "speedAfter": 10.36580181121827
+    },
+    "pedestrians": 9,
+    "vehicles": 14,
+    "officers": 2,
+    "response": "Pursuit",
+    "longTasks": 2,
+    "longestTaskMs": 169
+  }
+}

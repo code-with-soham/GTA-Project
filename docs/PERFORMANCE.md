@@ -53,3 +53,22 @@ On the same Chrome, GTX 1650 and WebGL 2 setup, Windows reported a discharging b
 | [Defeat and hospital recovery](benchmarks/recovery-720p.json) | 720p | 7.88 s | 27.47 | 35.0 | 14.41 |
 | [Defeat and hospital recovery](benchmarks/recovery-1080p.json) | 1080p | 7.83 s | 28.36 | 34.9 | 28.57 |
 | [Free-roam driving control](benchmarks/battery-drive-720p.json) | 720p | 12.31 s | 28.62 | 35.0 | 28.17 |
+
+## Phase 1 gameplay repair · 7 December 2026
+
+Local production build, Chrome 158.0.8127.108, Windows 10.0.26300, Core i5-10300H and GTX 1650 (ANGLE D3D11, WebGL 2). Windows reported AC power, 100% battery and the Turbo plan. Automatic Adaptive adjusted the framebuffer during each run. The scenario names include the browser viewport height. Each JSON records the actual framebuffer samples, draw calls, triangles, population, physics bodies, heap, long tasks and game outcomes.
+
+| Scenario and viewport | Seconds | Mean FPS | 1% low FPS | p95 ms | p99 ms | Final framebuffer | Chrome main-thread task % | GPU samples % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [combat-1080p](evidence/phase1/combat-1080p.json) | 6.36 | 136.43 | 71.94 | 7.1 | 13.9 | 1747 × 982 | 57.11 | 40, 42 |
+| [combat-720p](evidence/phase1/combat-720p.json) | 6.2 | 132.2 | 48.54 | 7.1 | 20.6 | 1164 × 655 | 75.94 | 37, 36 |
+| [contact-1080p](evidence/phase1/contact-1080p.json) | 9.48 | 142.41 | 136.99 | 7.1 | 7.3 | 1843 × 1036 | 37.89 | 46, 35 |
+| [contact-720p](evidence/phase1/contact-720p.json) | 9.47 | 142.62 | 138.89 | 7.1 | 7.2 | 1228 × 691 | 35.75 | 28, 33 |
+| [pursuit-1080p](evidence/phase1/pursuit-1080p.json) | 17.84 | 142.82 | 136.99 | 7.2 | 7.3 | 1939 × 1090 | 34.73 | 35, 38 |
+| [pursuit-720p](evidence/phase1/pursuit-720p.json) | 17.88 | 143.05 | 138.89 | 7.2 | 7.2 | 1292 × 727 | 35.6 | 40, 32 |
+| [recovery-1080p](evidence/phase1/recovery-1080p.json) | 11.38 | 141.72 | 136.99 | 7.1 | 7.3 | 1843 × 1036 | 41.16 | 43, 42 |
+| [recovery-720p](evidence/phase1/recovery-720p.json) | 11.01 | 136.59 | 71.43 | 7.1 | 14 | 1228 × 691 | 60.56 | 35, 28 |
+| [traffic-1080p](evidence/phase1/traffic-1080p.json) | 17.21 | 143.13 | 136.99 | 7.1 | 7.3 | 1939 × 1090 | 34.82 | 41, 43 |
+| [traffic-720p](evidence/phase1/traffic-720p.json) | 17.13 | 143.71 | 136.99 | 7.1 | 7.3 | 1292 × 727 | 32.26 | 30, 37 |
+
+Main-thread time comes from Chrome DevTools task duration over the measured interval. NVIDIA utilization samples cover the entire device. Frame times come from browser animation frames. Each row covers one short route. These runs establish an AC-powered reference for later art and simulation changes. Sustained performance and the cause of the historical low-battery drop remain open.

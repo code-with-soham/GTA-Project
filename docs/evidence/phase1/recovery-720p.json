@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-07T15:29:40.834Z",
+  "power": {
+    "battery": {
+      "source": "Online",
+      "percent": 100
+    },
+    "plan": "Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)"
+  },
+  "webglStatus": "enabled",
+  "mainThreadTaskPercent": 60.56,
+  "scenario": "Police damage, defeat and hospital recovery",
+  "platform": "Windows_NT 10.0.26300",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "chrome": "158.0.8127.108",
+  "viewport": [
+    1280,
+    720
+  ],
+  "graphics": "Automatic Adaptive",
+  "backend": "WebGL 2",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F99) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.5597)",
+  "activeGpu": {
+    "vendorId": 4318,
+    "deviceId": 8089,
+    "subSysId": 386732099,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce GTX 1650",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.15.5597"
+  },
+  "durationSeconds": 11.01,
+  "frames": 1512,
+  "averageFps": 136.59,
+  "p95Ms": 7.1,
+  "p99Ms": 14,
+  "onePercentLowFps": 71.43,
+  "distanceMeters": 0,
+  "samplesDuringDrive": [
+    {
+      "gpuPercent": "35",
+      "internal": [
+        1228,
+        691
+      ],
+      "heapBytes": 25925315,
+      "stats": {
+        "fps": 144.9275362318917,
+        "averageFps": 144.0057591261949,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 90,
+        "triangles": 56295,
+        "bodies": 17,
+        "npcs": 23,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 0.9600000000000001,
+        "geometries": 104,
+        "textures": 14,
+        "combat": {
+          "shots": 0,
+          "hits": 0,
+          "panicked": 0,
+          "down": 0,
+          "affected": 0
+        },
+        "position": {
+          "x": 9.5,
+          "z": -25
+        },
+        "people": [
+          {
+            "index": 0,
+            "health": 100,
+            "active": true,
+            "x": -89.5,
+            "z": 1.3522678124438698,
+            "tilt": 0
+          },
+          {
+            "index": 1,
+            "health": 100,
+            "active": true,
+            "x": 9.5,
+            "z": 2.1000000000000227,
+            "tilt": 0
+          },
+          {
+            "index": 2,
+            "health": 100,
+            "active": true,
+            "x": 70.5,
+            "z": 18.66916591655462,
+            "tilt": 0
+          },
+          {
+            "index": 3,
+            "health": 100,
+            "active": true,
+            "x": 10.9,
+            "z": 1.365000000000009,
+            "tilt": 0
+          },
+          {
+            "index": 4,
+            "health": 100,
+            "active": true,
+            "x": -9.5,
+            "z": 5.80907913587987,
+            "tilt": 0
+          },
+          {
+            "index": 5,
+            "health": 100,
+            "active": true,
+            "x": 9.1,
+            "z": -0.3100000000000023,
+            "tilt": 0
+          },
+          {
+            "index": 6,
+            "health": 100,
+            "active": true,
+            "x": -89.5,
+            "z": 14.479566635023787,
+            "tilt": 0
+          },
+          {
+            "index": 7,
+            "health": 100,
+            "active": true,
+            "x": 9.5,
+            "z": 49.99252655774353,
+            "tilt": 0
+          },
+          {
+            "index": 8,
+            "health": 100,
+            "active": true,
+            "x": 70.5,
+            "z": 31.056114619877178,
+            "tilt": 0
+          },
+          {
+            "index": 9,
+            "health": 100,
+            "active": true,
+            "x": -70.5,
+            "z": 10.777135345432896,
+            "tilt": 0
+          }
+        ],
+        "contacts": {
+          "player": 0,
+          "traffic": 0,
+          "speedBefore": 0,
+          "speedAfter": 0
+        },
+        "pedestrians": 10,
+        "vehicles": 14,
+        "officers": 0,
+        "response": "Patrol",
+        "longTasks": 4,
+        "longestTaskMs": 972
+      }
+    },
+    {
+      "gpuPercent": "28",
+      "internal": [
+        1228,
+        691
+      ],
+      "heapBytes": 27872471,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 143.99711900295355,
+        "p95Ms": 7,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 90,
+        "triangles": 56295,
+        "bodies": 17,
+        "npcs": 23,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 0.9600000000000001,
+        "geometries": 104,
+        "textures": 14,
+        "combat": {
+          "shots": 0,
+          "hits": 0,
+          "panicked": 0,
+          "down": 0,
+          "affected": 0
+        },
+        "position": {
+          "x": 9.5,
+          "z": -25
+        },
+        "people": [
+          {
+            "index": 0,
+            "health": 100,
+            "active": true,
+            "x": -89.5,
+            "z": -0.322678124438994,
+            "tilt": 0
+          },
+          {
+            "index": 1,
+            "health": 100,
+            "active": true,
+            "x": 9.5,
+            "z": 2.1000000000000227,
+            "tilt": 0
+          },
+          {
+            "index": 2,
+            "health": 100,
+            "active": true,
+            "x": 70.5,
+            "z": 18.66916591655462,
+            "tilt": 0
+          },
+          {
+            "index": 3,
+            "health": 100,
+            "active": true,
+            "x": 10.9,
+            "z": 1.365000000000009,
+            "tilt": 0
+          },
+          {
+            "index": 4,
+            "health": 100,
+            "active": true,
+            "x": -9.5,
+            "z": 3.664079135879888,
+            "tilt": 0
+          },
+          {
+            "index": 5,
+            "health": 100,
+            "active": true,
+            "x": 9.1,
+            "z": -0.3100000000000023,
+            "tilt": 0
+          },
+          {
+            "index": 6,
+            "health": 100,
+            "active": true,
+            "x": -89.5,
+            "z": 12.334566635023805,
+            "tilt": 0
+          },
+          {
+            "index": 7,
+            "health": 100,
+            "active": true,
+            "x": 9.5,
+            "z": 52.13752655774351,
+            "tilt": 0
+          },
+          {
+            "index": 8,
+            "health": 100,
+            "active": true,
+            "x": 70.5,
+            "z": 29.399388538012317,
+            "tilt": 0
+          },
+          {
+            "index": 9,
+            "health": 100,
+            "active": true,
+            "x": -70.5,
+            "z": 12.676984225409115,
+            "tilt": 0
+          }
+        ],
+        "contacts": {
+          "player": 0,
+          "traffic": 0,
+          "speedBefore": 0,
+          "speedAfter": 0
+        },
+        "pedestrians": 10,
+        "vehicles": 14,
+        "officers": 0,
+        "response": "Patrol",
+        "longTasks": 4,
+        "longestTaskMs": 972
+      }
+    }
+  ],
+  "longTasksDuringRun": 0,
+  "start": {
+    "internal": [
+      1100,
+      619
+    ],
+    "memory": 24912306,
+    "stats": {
+      "fps": 71.94244604316735,
+      "averageFps": 15.652022688078675,
+      "p95Ms": 312.5,
+      "onePercentLow": 1.0211896859841716,
+      "drawCalls": 170,
+      "triangles": 66583,
+      "bodies": 18,
+      "npcs": 22,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 0.86,
+      "geometries": 112,
+      "textures": 13,
+      "combat": {
+        "shots": 0,
+        "hits": 0,
+        "panicked": 0,
+        "down": 0,
+        "affected": 0
+      },
+      "position": {
+        "x": 6,
+        "z": 5
+      },
+      "people": [
+        {
+          "index": 0,
+          "health": 100,
+          "active": true,
+          "x": -89.5,
+          "z": 5.880601145777234,
+          "tilt": 0
+        },
+        {
+          "index": 1,
+          "health": 100,
+          "active": true,
+          "x": 9.5,
+          "z": 2.0999999999999943,
+          "tilt": 0
+        },
+        {
+          "index": 2,
+          "health": 100,
+          "active": true,
+          "x": 70.5,
+          "z": 22.46141674167785,
+          "tilt": 0
+        },
+        {
+          "index": 3,
+          "health": 100,
+          "active": true,
+          "x": 10.9,
+          "z": 1.365000000000009,
+          "tilt": 0
+        },
+        {
+          "index": 4,
+          "health": 100,
+          "active": true,
+          "x": -9.5,
+          "z": 10.337412469213206,
+          "tilt": 0
+        },
+        {
+          "index": 5,
+          "health": 100,
+          "active": true,
+          "x": 9.1,
+          "z": -0.3100000000000023,
+          "tilt": 0
+        },
+        {
+          "index": 6,
+          "health": 100,
+          "active": true,
+          "x": -89.5,
+          "z": 16.904333649761952,
+          "tilt": 0
+        },
+        {
+          "index": 7,
+          "health": 100,
+          "active": true,
+          "x": 9.5,
+          "z": 48.764193224410235,
+          "tilt": 0
+        },
+        {
+          "index": 8,
+          "health": 100,
+          "active": true,
+          "x": 70.5,
+          "z": 32.772721871345595,
+          "tilt": 0
+        }
+      ],
+      "contacts": {
+        "player": 0,
+        "traffic": 0,
+        "speedBefore": 0,
+        "speedAfter": 0
+      },
+      "pedestrians": 9,
+      "vehicles": 14,
+      "officers": 0,
+      "response": "Pursuit",
+      "longTasks": 4,
+      "longestTaskMs": 972
+    }
+  },
+  "end": {
+    "internal": [
+      1228,
+      691
+    ],
+    "memory": 27872471,
+    "stats": {
+      "fps": 144.9275362318917,
+      "averageFps": 144.00575916739695,
+      "p95Ms": 7,
+      "onePercentLow": 140.8450723143708,
+      "drawCalls": 90,
+      "triangles": 56295,
+      "bodies": 17,
+      "npcs": 23,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 0.9600000000000001,
+      "geometries": 104,
+      "textures": 14,
+      "combat": {
+        "shots": 0,
+        "hits": 0,
+        "panicked": 0,
+        "down": 0,
+        "affected": 0
+      },
+      "position": {
+        "x": 9.5,
+        "z": -25
+      },
+      "people": [
+        {
+          "index": 0,
+          "health": 100,
+          "active": true,
+          "x": -89.5,
+          "z": -0.322678124438994,
+          "tilt": 0
+        },
+        {
+          "index": 1,
+          "health": 100,
+          "active": true,
+          "x": 9.5,
+          "z": 2.1000000000000227,
+          "tilt": 0
+        },
+        {
+          "index": 2,
+          "health": 100,
+          "active": true,
+          "x": 70.5,
+          "z": 18.66916591655462,
+          "tilt": 0
+        },
+        {
+          "index": 3,
+          "health": 100,
+          "active": true,
+          "x": 10.9,
+          "z": 1.365000000000009,
+          "tilt": 0
+        },
+        {
+          "index": 4,
+          "health": 100,
+          "active": true,
+          "x": -9.5,
+          "z": 3.645745802546571,
+          "tilt": 0
+        },
+        {
+          "index": 5,
+          "health": 100,
+          "active": true,
+          "x": 9.1,
+          "z": -0.3100000000000023,
+          "tilt": 0
+        },
+        {
+          "index": 6,
+          "health": 100,
+          "active": true,
+          "x": -89.5,
+          "z": 12.316233301690488,
+          "tilt": 0
+        },
+        {
+          "index": 7,
+          "health": 100,
+          "active": true,
+          "x": 9.5,
+          "z": 52.15585989107689,
+          "tilt": 0
+        },
+        {
+          "index": 8,
+          "health": 100,
+          "active": true,
+          "x": 70.5,
+          "z": 29.381055204678944,
+          "tilt": 0
+        },
+        {
+          "index": 9,
+          "health": 100,
+          "active": true,
+          "x": -70.5,
+          "z": 12.695317558742431,
+          "tilt": 0
+        }
+      ],
+      "contacts": {
+        "player": 0,
+        "traffic": 0,
+        "speedBefore": 0,
+        "speedAfter": 0
+      },
+      "pedestrians": 10,
+      "vehicles": 14,
+      "officers": 0,
+      "response": "Patrol",
+      "longTasks": 4,
+      "longestTaskMs": 972
+    }
+  },
+  "errors": []
+}

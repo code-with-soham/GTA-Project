@@ -52,6 +52,7 @@ export interface Telemetry {
   occupied?: boolean;
   aiming?: boolean;
   hit?: boolean;
+  defeated?: boolean;
   response?: string;
   outcome?: "WASTED" | "BUSTED";
   hurt?: boolean;
@@ -74,6 +75,23 @@ export interface PerformanceStats {
   geometries: number;
   textures: number;
   combat?: { shots: number; hits: number; panicked: number; down: number };
+  position?: { x: number; z: number };
+  people?: {
+    index: number;
+    health: number;
+    active: boolean;
+    x: number;
+    z: number;
+    tilt: number;
+  }[];
+  contacts?: {
+    player: number;
+    traffic: number;
+    speedBefore: number;
+    speedAfter: number;
+  };
+  pedestrians?: number;
+  vehicles?: number;
   officers?: number;
   response?: string;
   longTasks: number;
