@@ -8,6 +8,7 @@ import { Dispatch } from "../game/police/Dispatch";
 import { Combat } from "../game/combat/Combat";
 import { weaponById } from "../game/combat/armory";
 import { Traffic } from "../game/vehicles/Traffic";
+import { PedestrianContacts } from "../game/vehicles/pedestrianContacts";
 import { vehicles, isBike } from "../game/vehicles/registry";
 import { roadModel } from "../game/vehicles/model";
 import { cheats, applyCheat, type Cheat } from "../game/sandbox/cheats";
@@ -100,6 +101,7 @@ export class Game {
   private population: ReturnType<typeof createPopulation>;
   private traffic: Traffic;
   private damageCooldown = 0;
+  private pedestrianContacts = new PedestrianContacts();
   private bankAngle = 0;
   private transition?: { from: T.Vector3; age: number; entering: boolean };
   private playerCar: T.Group;
@@ -321,6 +323,7 @@ export class Game {
     this.traffic = new Traffic(this.scene, this.state.traffic);
     this.replaceModel();
     this.damageCooldown = 0;
+    this.pedestrianContacts.reset();
     this.transition = undefined;
     this.yaw = state.player.yaw;
     this.clock.reset();
@@ -540,12 +543,42 @@ export class Game {
         6,
         dt,
       );
+      const beforeVehicle = this.physics.driving
+        ? { ...this.physics.vehicle }
+        : undefined;
       this.physics.step(
         controls,
         this.yaw,
         dt,
         this.state.weather === "rain" ? 0.67 : 1,
       );
+      if (beforeVehicle) {
+        const after = this.physics.vehicle;
+        const motionSpeed = Math.hypot(after.x - beforeVehicle.x, after.z - beforeVehicle.z) / dt;
+        const contacts = this.pedestrianContacts.update(
+          beforeVehicle,
+          after,
+          vehicles[this.state.car.kind],
+          [...this.population.targets(), ...this.dispatch.targets()],
+          motionSpeed,
+        );
+        let affected = 0;
+        for (const id of contacts) {
+          const amount = Math.min(100, Math.round(25 + motionSpeed * 7));
+          const damaged = id >= 100
+            ? this.dispatch.damage(id, amount)
+            : this.population.damage(id, amount);
+          if (damaged) affected++;
+        }
+        if (affected) {
+          this.physics.applyPedestrianImpact(affected);
+          this.population.frighten(after.x, after.z, 12);
+          this.aggression = 3;
+          this.dispatch.report(this.state, 2);
+        }
+      } else {
+        this.pedestrianContacts.reset();
+      }
       this.damageCooldown -= dt;
       if (this.physics.impact > 3.5 && this.damageCooldown <= 0) {
         const loss = Math.round(Math.min(75, this.physics.impact * 2.4));

@@ -303,6 +303,15 @@ export class Physics {
     }
   }
 
+  /** Arcade momentum feedback for confirmed pedestrian contact. */
+  applyPedestrianImpact(count: number) {
+    if (!this.driving || count <= 0) return;
+    const velocity = this.car.linvel();
+    const factor = Math.max(0.65, 1 - 0.12 * count);
+    this.car.setLinvel({ x: velocity.x * factor, y: velocity.y, z: velocity.z * factor }, true);
+    this.readTransforms();
+  }
+
   obstruction(
     origin: Transform | { x: number; y: number; z: number },
     dir: { x: number; y: number; z: number },
