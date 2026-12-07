@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-06T07:49:49.959Z",
+  "scenario": "Free-roam boulevard drive",
+  "platform": "Windows_NT 10.0.26300",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "chrome": "158.0.8127.108",
+  "viewport": [
+    1280,
+    720
+  ],
+  "graphics": "Automatic Adaptive",
+  "backend": "WebGL 2",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F99) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.5597)",
+  "activeGpu": {
+    "vendorId": 4318,
+    "deviceId": 8089,
+    "subSysId": 386732099,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce GTX 1650",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.15.5597"
+  },
+  "durationSeconds": 12.31,
+  "frames": 351,
+  "averageFps": 28.62,
+  "p95Ms": 35,
+  "onePercentLowFps": 28.17,
+  "distanceMeters": 290.65,
+  "samplesDuringDrive": [
+    {
+      "heapBytes": 25784333,
+      "stats": {
+        "fps": 28.818443804033976,
+        "averageFps": 28.77594333376636,
+        "p95Ms": 34.900001525878906,
+        "onePercentLow": 28.490029728556564,
+        "drawCalls": 126,
+        "triangles": 66984,
+        "bodies": 3,
+        "npcs": 8,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 0.5,
+        "geometries": 69,
+        "textures": 23,
+        "combat": {
+          "shots": 0,
+          "hits": 0,
+          "panicked": 0,
+          "down": 0,
+          "affected": 0
+        },
+        "officers": 0,
+        "response": "Patrol",
+        "longTasks": 3,
+        "longestTaskMs": 1007
+      }
+    }
+  ],
+  "start": {
+    "memory": 26047196,
+    "stats": {
+      "fps": 28.818443804033976,
+      "averageFps": 18.602581114896186,
+      "p95Ms": 35.099998474121094,
+      "onePercentLow": 1.0055223330720309,
+      "drawCalls": 128,
+      "triangles": 66011,
+      "bodies": 6,
+      "npcs": 22,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 0.86,
+      "geometries": 69,
+      "textures": 13,
+      "combat": {
+        "shots": 0,
+        "hits": 0,
+        "panicked": 0,
+        "down": 0,
+        "affected": 0
+      },
+      "officers": 0,
+      "response": "Patrol",
+      "longTasks": 3,
+      "longestTaskMs": 1007
+    }
+  },
+  "end": {
+    "memory": 27713737,
+    "stats": {
+      "fps": 14.43001443001458,
+      "averageFps": 28.538473433375707,
+      "p95Ms": 35,
+      "onePercentLow": 20.533880581804773,
+      "drawCalls": 135,
+      "triangles": 67696,
+      "bodies": 3,
+      "npcs": 9,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 0.5,
+      "geometries": 78,
+      "textures": 23,
+      "combat": {
+        "shots": 0,
+        "hits": 0,
+        "panicked": 0,
+        "down": 0,
+        "affected": 0
+      },
+      "officers": 0,
+      "response": "Patrol",
+      "longTasks": 5,
+      "longestTaskMs": 1007
+    }
+  },
+  "errors": []
+}

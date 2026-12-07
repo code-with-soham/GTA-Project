@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-06T06:45:58.927Z",
+  "platform": "Windows_NT 10.0.26300",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "chrome": "158.0.8127.108",
+  "viewport": [
+    1280,
+    720
+  ],
+  "graphics": "Automatic Adaptive",
+  "backend": "WebGL 2",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F99) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.5597)",
+  "activeGpu": {
+    "vendorId": 4318,
+    "deviceId": 8089,
+    "subSysId": 386732099,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce GTX 1650",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.15.5597"
+  },
+  "durationSeconds": 68.82,
+  "frames": 9731,
+  "averageFps": 142.29,
+  "p95Ms": 7.1,
+  "onePercentLowFps": 76.34,
+  "distanceMeters": 2600.43,
+  "samplesDuringDrive": [
+    {
+      "heapBytes": 24510412,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 141.06859387661896,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.94244801754431,
+        "drawCalls": 122,
+        "triangles": 67932,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.01,
+        "geometries": 65,
+        "textures": 22,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 20095592,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 143.99711896175646,
+        "p95Ms": 7,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 118,
+        "triangles": 66700,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.06,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 22802095,
+      "stats": {
+        "fps": 144.9275362319299,
+        "averageFps": 144.00575916739695,
+        "p95Ms": 7,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 120,
+        "triangles": 67676,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.06,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 20182340,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 141.63469958492544,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.94244801754431,
+        "drawCalls": 104,
+        "triangles": 62464,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.11,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 20590220,
+      "stats": {
+        "fps": 140.84507042256408,
+        "averageFps": 143.99711920893895,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 138.88889256818806,
+        "drawCalls": 120,
+        "triangles": 61508,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 22763769,
+      "stats": {
+        "fps": 144.92753623185348,
+        "averageFps": 143.42057982348263,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 138.88889256818806,
+        "drawCalls": 97,
+        "triangles": 54700,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 22893561,
+      "stats": {
+        "fps": 71.94244604315794,
+        "averageFps": 139.35663618074125,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.42857142857143,
+        "drawCalls": 138,
+        "triangles": 73432,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 21149755,
+      "stats": {
+        "fps": 144.92753623200633,
+        "averageFps": 143.41200973432663,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 138.88889256818806,
+        "drawCalls": 127,
+        "triangles": 69942,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 27915759,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 142.22222125771606,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.42857142857143,
+        "drawCalls": 121,
+        "triangles": 68366,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 22002489,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 142.23064981295303,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.94244801754431,
+        "drawCalls": 140,
+        "triangles": 73948,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 29519093,
+      "stats": {
+        "fps": 144.92753623185348,
+        "averageFps": 144.0144004511767,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 110,
+        "triangles": 65060,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 25122426,
+      "stats": {
+        "fps": 144.92753623200633,
+        "averageFps": 143.99711902355207,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 105,
+        "triangles": 63898,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 32697888,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 143.99711925013602,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 138.88889256818806,
+        "drawCalls": 99,
+        "triangles": 62830,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 25171501,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 144.00575916739695,
+        "p95Ms": 7,
+        "onePercentLow": 140.8450723143708,
+        "drawCalls": 104,
+        "triangles": 63698,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    },
+    {
+      "heapBytes": 30448688,
+      "stats": {
+        "fps": 142.85714285714286,
+        "averageFps": 142.21379382191733,
+        "p95Ms": 7.099999904632568,
+        "onePercentLow": 71.94244801754431,
+        "drawCalls": 117,
+        "triangles": 67098,
+        "bodies": 2,
+        "npcs": 16,
+        "chunks": 20,
+        "renderer": "WebGL 2",
+        "scale": 1.15,
+        "geometries": 65,
+        "textures": 23,
+        "longTasks": 3,
+        "longestTaskMs": 1190
+      }
+    }
+  ],
+  "start": {
+    "memory": 22570303,
+    "stats": {
+      "fps": 144.9275362318917,
+      "averageFps": 137.69363076547415,
+      "p95Ms": 7.099999904632568,
+      "onePercentLow": 71.42857142857143,
+      "drawCalls": 107,
+      "triangles": 57476,
+      "bodies": 2,
+      "npcs": 15,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 0.86,
+      "geometries": 41,
+      "textures": 12,
+      "longTasks": 3,
+      "longestTaskMs": 1190
+    }
+  },
+  "end": {
+    "memory": 30448688,
+    "stats": {
+      "fps": 147.0588235293488,
+      "averageFps": 142.239079246665,
+      "p95Ms": 7.099999904632568,
+      "onePercentLow": 71.94244801754431,
+      "drawCalls": 123,
+      "triangles": 68650,
+      "bodies": 2,
+      "npcs": 16,
+      "chunks": 20,
+      "renderer": "WebGL 2",
+      "scale": 1.15,
+      "geometries": 65,
+      "textures": 23,
+      "longTasks": 3,
+      "longestTaskMs": 1190
+    }
+  },
+  "errors": []
+}
