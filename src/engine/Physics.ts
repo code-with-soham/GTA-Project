@@ -1,3 +1,4 @@
+import type { Target } from "../game/combat/hits";
 import {
   vehicles,
   type VehicleKind,
@@ -55,6 +56,8 @@ export class Physics {
   private kind: VehicleKind = "coupe";
   impact = 0;
   impactedTrafficId?: string;
+  private pedestrians = new Map<number, RAPIER.RigidBody>();
+  private pedestrianHandles = new Set<number>();
   private steeringRate = 0;
 
   driving = false;
@@ -105,6 +108,43 @@ export class Physics {
       .setShape(
         new RAPIER.RoundCuboid(v.width * 0.45, 0.48, v.length * 0.46, 0.055),
       );
+  }
+  syncPedestrians(targets: readonly Target[]) {
+    const nearby = new Set<number>();
+    for (const { index, position, health } of targets) {
+      if (
+        health <= 0 ||
+        Math.hypot(position.x - this.player.x, position.z - this.player.z) > 65
+      )
+        continue;
+      nearby.add(index);
+      let body = this.pedestrians.get(index);
+      const center = { x: position.x, y: position.y + 0.84, z: position.z };
+      if (!body) {
+        body = this.world.createRigidBody(
+          RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(
+            center.x,
+            center.y,
+            center.z,
+          ),
+        );
+        // Walk queries see solid capsules. Vehicle response is bounded by the
+        // swept contact handler, so a kinematic walker cannot launch a car.
+        const collider = this.world.createCollider(
+          RAPIER.ColliderDesc.capsule(0.56, 0.28).setSolverGroups(0),
+          body,
+        );
+        this.pedestrianHandles.add(collider.handle);
+        this.pedestrians.set(index, body);
+      }
+      body.setNextKinematicTranslation(center);
+    }
+    for (const [id, body] of this.pedestrians) {
+      if (nearby.has(id)) continue;
+      this.pedestrianHandles.delete(body.collider(0).handle);
+      this.world.removeRigidBody(body);
+      this.pedestrians.delete(id);
+    }
   }
   syncTraffic(entries: StreetVehicle[]) {
     for (const [id, body] of this.traffic) {
@@ -308,7 +348,10 @@ export class Physics {
     if (!this.driving || count <= 0) return;
     const velocity = this.car.linvel();
     const factor = Math.max(0.65, 1 - 0.12 * count);
-    this.car.setLinvel({ x: velocity.x * factor, y: velocity.y, z: velocity.z * factor }, true);
+    this.car.setLinvel(
+      { x: velocity.x * factor, y: velocity.y, z: velocity.z * factor },
+      true,
+    );
     this.readTransforms();
   }
 
@@ -324,6 +367,8 @@ export class Physics {
       undefined,
       undefined,
       this.capsule,
+      undefined,
+      (collider) => !this.pedestrianHandles.has(collider.handle),
     );
     return hit?.timeOfImpact ?? reach;
   }

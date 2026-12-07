@@ -1,3 +1,5 @@
+import { PedestrianContacts } from "./pedestrianContacts";
+import type { Target } from "../combat/hits";
 import * as T from "three";
 import { disposeActor, pedestrian } from "../actors";
 import { roadModel } from "./model";
@@ -6,13 +8,16 @@ import { vehicles, type StreetVehicle } from "./registry";
 export class Traffic {
   private actors = new Map<
     string,
-    { vehicle: StreetVehicle; model: T.Group }
+    { vehicle: StreetVehicle; model: T.Group; contacts: PedestrianContacts }
   >();
   private drivers: {
     person: ReturnType<typeof pedestrian>;
     age: number;
     side: number;
+    index: number;
+    health: number;
   }[] = [];
+  private driverId = 200;
   constructor(
     private scene: T.Scene,
     entries: StreetVehicle[],
@@ -24,7 +29,11 @@ export class Traffic {
     model.position.set(vehicle.x, 0, vehicle.z);
     model.rotation.y = vehicle.yaw;
     this.scene.add(model);
-    this.actors.set(vehicle.id, { vehicle, model });
+    this.actors.set(vehicle.id, {
+      vehicle,
+      model,
+      contacts: new PedestrianContacts(),
+    });
   }
   remove(id: string) {
     const actor = this.actors.get(id)!;
@@ -40,9 +49,34 @@ export class Traffic {
       );
       person.group.rotation.y = side * Math.PI * 0.5;
       this.scene.add(person.group);
-      this.drivers.push({ person, age: 0, side });
+      this.drivers.push({
+        person,
+        age: 0,
+        side,
+        index: this.driverId++,
+        health: 100,
+      });
     }
     return actor.vehicle;
+  }
+  driverTargets() {
+    return this.drivers
+      .filter((d) => d.health > 0)
+      .map((d) => ({
+        index: d.index,
+        position: d.person.group.position,
+        health: d.health,
+      }));
+  }
+  damageDriver(index: number, amount: number) {
+    const driver = this.drivers.find((d) => d.index === index);
+    if (!driver || driver.health <= 0) return false;
+    driver.health = Math.max(0, driver.health - amount);
+    if (!driver.health) {
+      driver.person.fall.begin();
+      driver.age = 0;
+    }
+    return true;
   }
   closest(x: number, z: number, limit: number) {
     let found: StreetVehicle | undefined;
@@ -79,9 +113,12 @@ export class Traffic {
     activeX: number,
     activeZ: number,
     wanted = 0,
+    targets: readonly Target[] = [],
+    contact?: (id: number, speed: number, x: number, z: number) => boolean,
   ) {
     const near: StreetVehicle[] = [];
-    for (const { vehicle: v, model } of this.actors.values()) {
+    for (const { vehicle: v, model, contacts } of this.actors.values()) {
+      const before = { x: v.x, y: 0, z: v.z, yaw: v.yaw };
       const dir = Math.cos(v.yaw) > 0 ? -1 : 1;
       if (v.kind === "police" && wanted >= 2 && v.occupied && v.health > 0) {
         const road = Math.min(80, Math.round(x / 80) * 80);
@@ -139,6 +176,18 @@ export class Traffic {
         }
       }
       const distance = Math.hypot(v.x - x, v.z - z);
+      const moved = Math.hypot(v.x - before.x, v.z - before.z);
+      if (contact && distance < 65 && moved < 2 && v.occupied) {
+        const hits = contacts.update(
+          before,
+          { x: v.x, y: 0, z: v.z, yaw: v.yaw },
+          vehicles[v.kind],
+          targets,
+          moved / dt,
+        );
+        for (const id of hits)
+          if (contact(id, moved / dt, v.x, v.z)) v.speed *= 0.76;
+      } else contacts.reset();
       model.visible = distance < 110 + quality * 130;
       if (model.visible) {
         model.position.set(v.x, 0, v.z);
@@ -151,6 +200,10 @@ export class Traffic {
       if (d.age > 8) {
         disposeActor(d.person.group);
         return false;
+      }
+      if (d.health <= 0) {
+        d.person.fall.advance(dt);
+        return true;
       }
       d.person.group.position.x += d.side * dt * 2.1;
       d.person.group.position.z += dt * 1.3;

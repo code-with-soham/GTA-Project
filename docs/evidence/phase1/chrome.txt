@@ -1,0 +1,51 @@
+
+> project-vice@0.1.0 e2e
+> playwright test
+
+[WebServer] (node:26492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:23964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [720p WebGL] › tests\e2e\cheats.spec.ts:2:1 › typed sandbox code can be reset without overwriting the clean save (3.6s)
+  ok  2 [720p WebGL] › tests\e2e\combat.spec.ts:4:1 › select, aim, hit a pedestrian, reload and restore weapon progress (4.1s)
+aim { shots: 0, hits: 0, panicked: 0, down: 0, affected: 0 } 18:35$250Tab Coral Nine12 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look
+combat { shots: 4, hits: 4, panicked: 3, down: 1, affected: 1 } Pursuit18:36$250Tab Coral Nine8 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look
+  ok  3 [720p WebGL] › tests\e2e\contacts.spec.ts:65:1 › aim held through consecutive attacks, visible fall and inactive body (4.1s)
+drive { shots: 0, hits: 0, panicked: 1, down: 2, affected: 2 } Pursuit18:37$250N  0°+PN Ocean DriveF Exit vehicle0KM/H · Marlin GT · 100% condition
+  ok  4 [720p WebGL] › tests\e2e\contacts.spec.ts:121:1 › drive through a pedestrian group, lose momentum and trigger dispatch (6.2s)
+  ok  5 [720p WebGL] › tests\e2e\contacts.spec.ts:151:1 › walking stops at a living pedestrian and does not injure them (2.9s)
+  ok  6 [720p WebGL] › tests\e2e\contacts.spec.ts:164:1 › NPC traffic affects pedestrians without blaming the player (3.5s)
+  ok  7 [720p WebGL] › tests\e2e\contacts.spec.ts:178:1 › pre-fleet save retains cash, outfit and settings after a normal quick save (1.7s)
+  ok  8 [720p WebGL] › tests\e2e\freeroam.spec.ts:2:1 › title screen, settings, street controls, vehicle, save and refresh (8.8s)
+  ok  9 [720p WebGL] › tests\e2e\menus.spec.ts:2:1 › menu input, portable saves and focus-loss pause (2.6s)
+  ok 10 [720p WebGL] › tests\e2e\menus.spec.ts:51:1 › falls back to WebGL 2 when a selected WebGPU adapter is unavailable (1.2s)
+  ok 11 [720p WebGL] › tests\e2e\recovery.spec.ts:5:3 › WASTED returns to free roam and persists the correct fee (6.7s)
+  ok 12 [720p WebGL] › tests\e2e\recovery.spec.ts:5:3 › BUSTED returns to free roam and persists the correct fee (13.0s)
+  ok 13 [720p WebGL] › tests\e2e\vehicles.spec.ts:5:1 › walk to a motorcycle, ride, step off and restore the same vehicle (3.6s)
+  ok 14 [720p WebGL] › tests\e2e\vehicles.spec.ts:37:1 › take over an occupied sedan, collide and reload its condition (6.6s)
+(node:14108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 15 [1080p WebGPU] › tests\e2e\cheats.spec.ts:2:1 › typed sandbox code can be reset without overwriting the clean save (4.4s)
+  ok 16 [1080p WebGPU] › tests\e2e\combat.spec.ts:4:1 › select, aim, hit a pedestrian, reload and restore weapon progress (5.1s)
+aim { shots: 0, hits: 0, panicked: 0, down: 0, affected: 0 } 18:35$250Tab Coral Nine12 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look
+combat { shots: 4, hits: 4, panicked: 3, down: 1, affected: 1 } Pursuit18:36$250Tab Coral Nine8 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look
+  ok 17 [1080p WebGPU] › tests\e2e\contacts.spec.ts:65:1 › aim held through consecutive attacks, visible fall and inactive body (4.5s)
+drive { shots: 0, hits: 0, panicked: 1, down: 2, affected: 2 } Pursuit18:37$250N  0°+PN Ocean DriveF Exit vehicle0KM/H · Marlin GT · 100% condition
+  ok 18 [1080p WebGPU] › tests\e2e\contacts.spec.ts:121:1 › drive through a pedestrian group, lose momentum and trigger dispatch (6.9s)
+  ok 19 [1080p WebGPU] › tests\e2e\contacts.spec.ts:151:1 › walking stops at a living pedestrian and does not injure them (3.5s)
+  ok 20 [1080p WebGPU] › tests\e2e\contacts.spec.ts:164:1 › NPC traffic affects pedestrians without blaming the player (3.5s)
+  ok 21 [1080p WebGPU] › tests\e2e\contacts.spec.ts:178:1 › pre-fleet save retains cash, outfit and settings after a normal quick save (1.6s)
+  ok 22 [1080p WebGPU] › tests\e2e\freeroam.spec.ts:2:1 › title screen, settings, street controls, vehicle, save and refresh (11.9s)
+  ok 23 [1080p WebGPU] › tests\e2e\menus.spec.ts:2:1 › menu input, portable saves and focus-loss pause (2.1s)
+  ok 24 [1080p WebGPU] › tests\e2e\menus.spec.ts:51:1 › falls back to WebGL 2 when a selected WebGPU adapter is unavailable (1.6s)
+  ok 25 [1080p WebGPU] › tests\e2e\recovery.spec.ts:5:3 › WASTED returns to free roam and persists the correct fee (6.9s)
+  ok 26 [1080p WebGPU] › tests\e2e\recovery.spec.ts:5:3 › BUSTED returns to free roam and persists the correct fee (12.7s)
+  ok 27 [1080p WebGPU] › tests\e2e\vehicles.spec.ts:5:1 › walk to a motorcycle, ride, step off and restore the same vehicle (3.9s)
+  ok 28 [1080p WebGPU] › tests\e2e\vehicles.spec.ts:37:1 › take over an occupied sedan, collide and reload its condition (6.8s)
+
+  28 passed (2.5m)

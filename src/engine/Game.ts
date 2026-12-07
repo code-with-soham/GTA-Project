@@ -102,6 +102,37 @@ export class Game {
   private traffic: Traffic;
   private damageCooldown = 0;
   private pedestrianContacts = new PedestrianContacts();
+  private contacts = { player: 0, traffic: 0, speedBefore: 0, speedAfter: 0 };
+  private targets() {
+    return [
+      ...this.population.targets(),
+      ...this.dispatch.targets(),
+      ...this.traffic.driverTargets(),
+    ];
+  }
+  private damageActor = (id: number, amount: number) => {
+    if (id >= 200) return this.traffic.damageDriver(id, amount);
+    return id >= 100
+      ? this.dispatch.damage(id, amount)
+      : this.population.damage(id, amount);
+  };
+  private vehicleContact = (
+    id: number,
+    speed: number,
+    x: number,
+    z: number,
+    player = false,
+  ) => {
+    const amount = speed < 2 ? 1 : Math.min(100, Math.round(25 + speed * 7));
+    if (!this.damageActor(id, amount)) return false;
+    this.population.frighten(x, z, 12);
+    if (player) {
+      this.contacts.player++;
+      this.aggression = 3;
+      this.dispatch.report(this.state, 2);
+    } else this.contacts.traffic++;
+    return true;
+  };
   private bankAngle = 0;
   private transition?: { from: T.Vector3; age: number; entering: boolean };
   private playerCar: T.Group;
@@ -324,6 +355,8 @@ export class Game {
     this.replaceModel();
     this.damageCooldown = 0;
     this.pedestrianContacts.reset();
+    this.physics.syncPedestrians([]);
+    this.contacts = { player: 0, traffic: 0, speedBefore: 0, speedAfter: 0 };
     this.transition = undefined;
     this.yaw = state.player.yaw;
     this.clock.reset();
@@ -402,6 +435,11 @@ export class Game {
         hits: this.state.armory.hits,
         ...this.population.reactions(),
       },
+      position: { x: this.physics.player.x, z: this.physics.player.z },
+      people: this.population.inspect(),
+      contacts: { ...this.contacts },
+      pedestrians: this.population.count(),
+      vehicles: this.traffic.visibleCount() + 1,
       officers: this.dispatch.targets().length,
       response: this.dispatch.mode,
       longTasks: this.longTasks,
@@ -427,6 +465,7 @@ export class Game {
       hurt: this.hurtTime > 0,
       aiming: this.input.aiming && !this.physics.driving,
       hit: this.combat.hit,
+      defeated: this.combat.down,
       reloading: this.combat.reloading,
       response: this.dispatch.mode,
       heading: ((((-this.yaw * 180) / Math.PI) % 360) + 360) % 360,
@@ -485,17 +524,28 @@ export class Game {
       this.hurtTime = Math.max(0, this.hurtTime - dt);
       this.cachePrevious();
       const controls = this.input.controls();
+      this.population.update(
+        dt,
+        this.physics.player.x,
+        this.physics.player.z,
+        this.quality,
+      );
+      const trigger = this.input.consumeFire();
+      // Project the current look input before resolving attacks, even on catch-up steps.
+      if (!this.physics.driving && trigger)
+        this.positionCamera(this.physics.player, look.behind);
       const shots = this.state.armory.shots;
       const hit = this.combat.tick(
         dt,
-        this.input.consumeFire(),
+        trigger,
         this.state.armory,
         this.yaw,
         this.pitch,
         this.camera,
         this.physics,
         this.population,
-        this.dispatch,
+        trigger ? this.targets() : [],
+        this.damageActor,
         (g) => this.audio.strike(g),
       );
       this.aggression = Math.max(0, this.aggression - dt);
@@ -520,6 +570,8 @@ export class Game {
       this.lastCrouch = controls.crouch;
       const p = this.physics.player,
         c = this.physics.vehicle;
+      const targets = this.targets();
+      const priorTrafficContacts = this.contacts.traffic;
       const near = this.traffic.update(
         dt,
         p.x,
@@ -529,8 +581,15 @@ export class Game {
         c.x,
         c.z,
         this.state.wanted,
+        targets,
+        this.vehicleContact,
       );
       this.physics.syncTraffic(near);
+      this.physics.syncPedestrians(
+        priorTrafficContacts === this.contacts.traffic
+          ? targets
+          : this.targets(),
+      );
       if (this.physics.driving && this.state.car.health <= 0) {
         controls.forward = 0;
         controls.handbrake = true;
@@ -554,27 +613,24 @@ export class Game {
       );
       if (beforeVehicle) {
         const after = this.physics.vehicle;
-        const motionSpeed = Math.hypot(after.x - beforeVehicle.x, after.z - beforeVehicle.z) / dt;
+        const motionSpeed =
+          Math.hypot(after.x - beforeVehicle.x, after.z - beforeVehicle.z) / dt;
         const contacts = this.pedestrianContacts.update(
           beforeVehicle,
           after,
           vehicles[this.state.car.kind],
-          [...this.population.targets(), ...this.dispatch.targets()],
+          targets,
           motionSpeed,
         );
         let affected = 0;
-        for (const id of contacts) {
-          const amount = Math.min(100, Math.round(25 + motionSpeed * 7));
-          const damaged = id >= 100
-            ? this.dispatch.damage(id, amount)
-            : this.population.damage(id, amount);
-          if (damaged) affected++;
-        }
+        for (const id of contacts)
+          if (this.vehicleContact(id, motionSpeed, after.x, after.z, true))
+            affected++;
         if (affected) {
+          this.contacts.speedBefore = this.physics.speed;
           this.physics.applyPedestrianImpact(affected);
-          this.population.frighten(after.x, after.z, 12);
-          this.aggression = 3;
-          this.dispatch.report(this.state, 2);
+          this.contacts.speedAfter = this.physics.speed;
+          this.physics.syncPedestrians(this.targets());
         }
       } else {
         this.pedestrianContacts.reset();
@@ -645,7 +701,6 @@ export class Game {
       this.physics.stream(this.world.colliders(), p.x, p.z);
       this.streaming = 0;
     }
-    this.population.update(Math.min(delta, 0.1), p.x, p.z, this.quality);
     this.updateView(alpha, Math.min(delta, 0.1), look.behind);
     this.audio.update(
       this.physics.speed,
@@ -710,21 +765,30 @@ export class Game {
       if (progress >= 1) this.transition = undefined;
     }
     this.playerCar.visible = !(this.first && this.physics.driving && !riding);
-    const yaw = this.yaw + (behind ? Math.PI : 0);
-    this.focus.copy(
-      this.physics.driving
-        ? this.playerCar.position
-        : this.avatar.object.position,
-    );
-    this.focus.y += this.physics.driving ? 1.05 : this.lastCrouch ? 1.12 : 1.49;
     this.shoulder = T.MathUtils.damp(
       this.shoulder,
       aiming && !this.first ? 0.67 : 0,
       12,
       dt,
     );
-    this.focus.x += Math.cos(yaw) * this.shoulder;
-    this.focus.z -= Math.sin(yaw) * this.shoulder;
+    this.positionCamera(
+      this.physics.driving
+        ? this.playerCar.position
+        : this.avatar.object.position,
+      behind,
+    );
+  }
+  private positionCamera(
+    position: { x: number; y: number; z: number },
+    behind = false,
+  ) {
+    const yaw = this.yaw + (behind ? Math.PI : 0);
+    this.focus.set(
+      position.x,
+      position.y +
+        (this.physics.driving ? 1.05 : this.lastCrouch ? 1.12 : 1.49),
+      position.z,
+    );
     this.direction.set(
       Math.sin(yaw) * Math.cos(this.pitch),
       Math.sin(this.pitch),
@@ -747,7 +811,11 @@ export class Game {
       this.camera.position
         .copy(this.focus)
         .addScaledVector(this.direction, distance);
-      this.camera.lookAt(this.focus);
+      // Slide the eye to the shoulder while keeping the original aim point in view.
+      this.camera.position.x += Math.cos(yaw) * this.shoulder;
+      this.camera.position.z -= Math.sin(yaw) * this.shoulder;
+      this.eye.copy(this.focus).addScaledVector(this.direction, -4);
+      this.camera.lookAt(this.eye);
     }
   }
   dispose() {

@@ -1,3 +1,4 @@
+import { Fall } from "./fall";
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { createCar, disposeActor } from "./car";
@@ -127,7 +128,7 @@ export function pedestrian(shirt: number, sphere: T.SphereGeometry) {
     group.add(arm);
     limbs.push(arm);
   }
-  return { group, limbs };
+  return { group, limbs, fall: new Fall(group, limbs) };
 }
 export function createPopulation(scene: T.Scene, seed: number) {
   const root = new T.Group(),
@@ -154,10 +155,20 @@ export function createPopulation(scene: T.Scene, seed: number) {
   }));
   people.forEach((v) => root.add(v.group));
   let time = 0,
-    acc = 1,
     visible = 0;
   return {
     count: () => visible,
+    inspect: () =>
+      people
+        .filter((p) => p.group.visible)
+        .map((p) => ({
+          index: p.index,
+          health: p.health,
+          active: p.health > 0,
+          x: p.group.position.x,
+          z: p.group.position.z,
+          tilt: Math.abs(p.group.rotation.z),
+        })),
     targets: () =>
       people
         .filter((p) => p.group.visible && p.health > 0)
@@ -183,8 +194,8 @@ export function createPopulation(scene: T.Scene, seed: number) {
       p.health = Math.max(0, p.health - amount);
       p.flinch = 0.3;
       if (p.health === 0) {
-        p.group.rotation.z = 1.43;
-        p.group.position.y = 0.34;
+        p.group.rotation.order = "YXZ";
+        p.fall.begin(Math.cos(p.group.rotation.y) > 0 ? -1 : 1);
       }
       return true;
     },
@@ -195,10 +206,7 @@ export function createPopulation(scene: T.Scene, seed: number) {
     }),
     update(dt: number, x: number, z: number, quality: number) {
       time += dt;
-      acc += dt;
-      if (acc < 1 / 24) return;
-      const step = acc;
-      acc = 0;
+      const step = dt;
       visible = 0;
       const wrap = (value: number, center: number, span: number) =>
         ((((value - center + span / 2) % span) + span) % span) +
@@ -209,26 +217,29 @@ export function createPopulation(scene: T.Scene, seed: number) {
           if (
             Math.hypot(x - p.group.position.x, z - p.group.position.z) < 120
           ) {
+            p.fall.advance(step);
             visible += Number(p.group.visible);
             return;
           }
           p.health = 100;
-          p.panic = p.offset = 0;
+          p.panic = p.offset = p.flinch = 0;
           p.group.rotation.z = 0;
         }
         p.panic = Math.max(0, p.panic - step);
         p.flinch = Math.max(0, p.flinch - step);
-        if (p.panic > 0) p.offset += p.escape * step * 3.6;
+        if (p.panic > 0 && p.flinch <= 0) p.offset += p.escape * step * 3.6;
         const scheduled =
             (i === 1 || i === 3 || i === 5 ? Math.max(0, time - 9) : time) +
             p.phase,
           rest = (i === 1 && time < 9) || scheduled % 12 > 9,
           walk = Math.floor(scheduled / 12) * 9 + Math.min(9, scheduled % 12),
           zz = wrap(p.phase + p.dir * walk * 1.1 + p.offset, z, 160);
-        p.group.visible = i < 4 + quality * 6 && Math.abs(p.lane - x) < 120;
+        p.group.visible =
+          (i < 4 + quality * 6 || Math.hypot(p.lane - x, zz - z) < 36) &&
+          Math.abs(p.lane - x) < 120;
         if (!p.group.visible) return;
         const near = Math.hypot(x - p.lane, z - zz) < 3;
-        p.group.position.set(p.lane + (near ? 0.55 : 0), 0.08, zz);
+        p.group.position.set(p.lane, 0.08, zz);
         p.group.rotation.z = p.flinch * 0.65;
         p.group.rotation.y =
           p.panic > 0

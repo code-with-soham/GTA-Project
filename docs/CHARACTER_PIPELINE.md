@@ -30,3 +30,7 @@ The first command decodes the face photograph, uses registration points and writ
 The generated model is an artistic approximation. Registration uses manually digitized landmarks for the supplied portrait. Automated multi-view reconstruction, dense facial landmarks, texture de-lighting, animation retargeting and character mesh LODs need additional tooling or authoring.
 
 Run `npm run validate:character` after regeneration. The 304,808-byte checked-in GLB contains 17 joints, two skinned mesh nodes and an embedded 384 × 256 face atlas. The Khronos validator reports zero errors, zero warnings and one informational message about the non-power-of-two texture.
+
+## Phase 1 contact review
+
+The 7 December repair reuses the fitted player GLB. The pedestrian fall uses existing limb pivots and a bounded angular simulation in `src/game/actors/fall.ts`. A fully jointed skeleton, photo reconstruction and a public-safe generic avatar option remain planned. Reference photographs stay outside static assets.

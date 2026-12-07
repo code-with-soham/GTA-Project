@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -7,6 +8,32 @@ import path from "node:path";
 import os from "node:os";
 import assert from "node:assert/strict";
 
+function command(exe, args) {
+  try {
+    return execFileSync(exe, args, {
+      encoding: "utf8",
+      timeout: 3500,
+      windowsHide: true,
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return null;
+  }
+}
+function powerState() {
+  if (process.platform !== "win32") return null;
+  const power = command("pwsh.exe", [
+    "-NonInteractive",
+    "-NoProfile",
+    "-Command",
+    "Add-Type -AssemblyName System.Windows.Forms; $p=[System.Windows.Forms.SystemInformation]::PowerStatus; [PSCustomObject]@{source=$p.PowerLineStatus.ToString();percent=[Math]::Round(100*$p.BatteryLifePercent)}|ConvertTo-Json -Compress",
+  ]);
+  return {
+    battery: power ? JSON.parse(power) : null,
+    plan: command("powercfg", ["/getactivescheme"]),
+  };
+}
+const power = powerState();
 const root = fileURLToPath(new URL("../../dist/", import.meta.url));
 await stat(path.join(root, "index.html"));
 const mime = {
@@ -83,14 +110,15 @@ try {
     type: "jpeg",
     quality: 85,
   });
+  const contact = process.env.VICE_SCENARIO === "contact";
   const recovery = process.env.VICE_SCENARIO === "recovery";
   const pursuit = process.env.VICE_SCENARIO === "pursuit";
   const trafficScenario = pursuit || process.env.VICE_SCENARIO === "traffic";
   const combatScenario = process.env.VICE_SCENARIO === "combat";
-  if (trafficScenario || combatScenario || recovery) {
+  if (trafficScenario || combatScenario || recovery || contact) {
     await page.keyboard.press("F6");
     await page.evaluate(
-      ({ combat, pursuit, recovery }) => {
+      ({ combat, pursuit, recovery, contact }) => {
         const key = "project-vice:save:slot-1";
         const envelope = JSON.parse(localStorage.getItem(key));
         const state = JSON.parse(envelope.payload);
@@ -106,6 +134,10 @@ try {
           if (vehicle.kind === "sedan")
             Object.assign(vehicle, { x: 6, z: 2, yaw: 0 });
         });
+        if (contact) {
+          Object.assign(state.player, { x: 9.5, z: 25, yaw: 0 });
+          Object.assign(state.car, { x: 9.5, z: 23, yaw: 0 });
+        }
         if (combat) {
           Object.assign(state.player, { x: 9.5, z: 6, yaw: 0 });
           state.armory.selected = "nova-pop";
@@ -125,7 +157,7 @@ try {
         envelope.checksum = (h >>> 0).toString(16);
         localStorage.setItem(key, JSON.stringify(envelope));
       },
-      { combat: combatScenario, pursuit, recovery },
+      { combat: combatScenario, pursuit, recovery, contact },
     );
     await page.keyboard.press("F9");
     if (trafficScenario)
@@ -138,7 +170,7 @@ try {
   }
   const cdp = await browser.newBrowserCDPSession();
   const gpu = (await cdp.send("SystemInfo.getInfo")).gpu;
-  if (!trafficScenario && !combatScenario && !recovery) {
+  if (!trafficScenario && !combatScenario && !recovery && !contact) {
     await page.keyboard.down("w");
     await page
       .getByText("Enter car", { exact: false })
@@ -150,6 +182,13 @@ try {
     await page.keyboard.press("f");
     await page.locator(".speedo").waitFor();
   }
+  const perf = await page.context().newCDPSession(page);
+  await perf.send("Performance.enable");
+  const taskSeconds = async () =>
+    (await perf.send("Performance.getMetrics")).metrics.find(
+      (m) => m.name === "TaskDuration",
+    )?.value;
+  const taskStart = await taskSeconds();
   await page.evaluate(() => {
     window.runSamples = [];
     let prev = performance.now();
@@ -162,6 +201,10 @@ try {
     requestAnimationFrame(record);
   });
   const before = await page.evaluate(() => ({
+    internal: [
+      document.querySelector("canvas").width,
+      document.querySelector("canvas").height,
+    ],
     memory: performance.memory?.usedJSHeapSize,
     stats: window.viceMetrics(),
   }));
@@ -177,14 +220,23 @@ try {
     await page.mouse.down();
   } else {
     await page.keyboard.down("w");
-    await page.waitForFunction(
-      () => {
-        const box = document.querySelector("svg.minimap")?.viewBox.baseVal;
-        return box && box.y + box.height / 2 < -142;
-      },
-      null,
-      { timeout: 90000, polling: 100 },
-    );
+    if (contact) {
+      await page.waitForFunction(
+        () => window.viceMetrics().contacts.player >= 2,
+        null,
+        { timeout: 12000 },
+      );
+      await page.keyboard.up("w");
+      await page.keyboard.down("Space");
+    } else
+      await page.waitForFunction(
+        () => {
+          const box = document.querySelector("svg.minimap")?.viewBox.baseVal;
+          return box && box.y + box.height / 2 < -142;
+        },
+        null,
+        { timeout: 90000, polling: 100 },
+      );
   }
   // Continue well along the boulevard to exercise chunk retirement and installation.
   const cruiseMs = Math.min(
@@ -197,13 +249,22 @@ try {
     await page.waitForTimeout(
       Math.min(4000, cruiseMs - (Date.now() - cruiseStart)),
     );
-    samplesDuringDrive.push(
-      await page.evaluate(() => ({
+    samplesDuringDrive.push({
+      gpuPercent: command("nvidia-smi.exe", [
+        "--query-gpu=utilization.gpu",
+        "--format=csv,noheader,nounits",
+      ]),
+      ...(await page.evaluate(() => ({
+        internal: [
+          document.querySelector("canvas").width,
+          document.querySelector("canvas").height,
+        ],
         heapBytes: performance.memory?.usedJSHeapSize,
         stats: window.viceMetrics(),
-      })),
-    );
+      }))),
+    });
   }
+  if (contact) await page.keyboard.up("Space");
   if (combatScenario) await page.mouse.up();
   else await page.keyboard.up("w");
   const measured = await page.evaluate(() => {
@@ -211,10 +272,16 @@ try {
     window.runSamples = null;
     return {
       samples,
+      internal: [
+        document.querySelector("canvas").width,
+        document.querySelector("canvas").height,
+      ],
       memory: performance.memory?.usedJSHeapSize,
       stats: window.viceMetrics(),
     };
   });
+  const elapsed = (Date.now() - start) / 1000;
+  const taskEnd = await taskSeconds();
   await page.keyboard.press("F6");
   const final = await page.evaluate(() =>
     JSON.parse(
@@ -227,15 +294,23 @@ try {
     round = (n) => Math.round(n * 100) / 100;
   const report = {
     date: new Date().toISOString(),
-    scenario: recovery
-      ? "Police damage, defeat and hospital recovery"
-      : pursuit
-        ? "Five-star road pursuit"
-        : combatScenario
-          ? "On-foot arcade combat and crowd reactions"
-          : trafficScenario
-            ? "Dense traffic and occupied sedan takeover"
-            : "Free-roam boulevard drive",
+    power,
+    webglStatus: gpu.featureStatus?.webgl ?? "unknown",
+    mainThreadTaskPercent:
+      taskStart != null && taskEnd != null
+        ? round(((taskEnd - taskStart) * 100) / elapsed)
+        : null,
+    scenario: contact
+      ? "Pedestrian contacts and response"
+      : recovery
+        ? "Police damage, defeat and hospital recovery"
+        : pursuit
+          ? "Five-star road pursuit"
+          : combatScenario
+            ? "On-foot arcade combat and crowd reactions"
+            : trafficScenario
+              ? "Dense traffic and occupied sedan takeover"
+              : "Free-roam boulevard drive",
     platform: os.type() + " " + os.release(),
     cpu: os.cpus()[0]?.model,
     chrome: browser.version(),
@@ -244,18 +319,32 @@ try {
     backend: measured.stats.renderer,
     gpu: gpu.auxAttributes?.glRenderer ?? gpu.devices[0]?.deviceString,
     activeGpu: gpu.devices[0],
-    durationSeconds: round((Date.now() - start) / 1000),
+    durationSeconds: round(elapsed),
     frames: sorted.length,
     averageFps: round((sorted.length * 1000) / sum),
     p95Ms: round(quantile(0.95)),
+    p99Ms: round(quantile(0.99)),
     onePercentLowFps: round(1000 / quantile(0.99)),
-    distanceMeters: recovery || combatScenario ? 0 : round(2 - final.car.z),
+    distanceMeters:
+      recovery || combatScenario ? 0 : round((contact ? 23 : 2) - final.car.z),
     samplesDuringDrive,
+    longTasksDuringRun: measured.stats.longTasks - before.stats.longTasks,
     start: before,
-    end: { memory: measured.memory, stats: measured.stats },
+    end: {
+      internal: measured.internal,
+      memory: measured.memory,
+      stats: measured.stats,
+    },
     errors,
   };
-  if (recovery)
+  if (contact)
+    assert(
+      measured.stats.contacts.player >= 2 &&
+        measured.stats.combat.down > 0 &&
+        measured.stats.officers > 0,
+      "Contact and response missing",
+    );
+  else if (recovery)
     assert(
       final.money === 150 && final.player.health === 100 && final.wanted === 0,
       "Recovery did not persist",

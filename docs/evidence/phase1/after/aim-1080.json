@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "script": "http://127.0.0.1:4173/assets/index-BQjI1H2P.js",
+  "locked": true,
+  "hud": "18:35$250Tab Coral Nine12 / 48+N  0°+PN Ocean DriveW A S D Move  Click to look",
+  "stats": {
+    "fps": 149.25373134328763,
+    "averageFps": 101.52434404264072,
+    "p95Ms": 16.66666603088379,
+    "onePercentLow": 5.627335510388151,
+    "drawCalls": 128,
+    "triangles": 64707,
+    "bodies": 12,
+    "npcs": 22,
+    "chunks": 20,
+    "renderer": "WebGL 2",
+    "scale": 0.86,
+    "geometries": 71,
+    "textures": 13,
+    "combat": {
+      "shots": 0,
+      "hits": 0,
+      "panicked": 0,
+      "down": 0,
+      "affected": 0
+    },
+    "position": {
+      "x": 9.5,
+      "z": 6
+    },
+    "people": [
+      {
+        "index": 0,
+        "health": 100,
+        "active": true,
+        "x": -89.5,
+        "z": 5.147267812443886,
+        "tilt": 0
+      },
+      {
+        "index": 1,
+        "health": 100,
+        "active": true,
+        "x": 9.5,
+        "z": 2.0999999999999943,
+        "tilt": 0
+      },
+      {
+        "index": 2,
+        "health": 100,
+        "active": true,
+        "x": 70.5,
+        "z": 21.72808340834453,
+        "tilt": 0
+      },
+      {
+        "index": 3,
+        "health": 100,
+        "active": true,
+        "x": 10.9,
+        "z": 1.365000000000009,
+        "tilt": 0
+      },
+      {
+        "index": 4,
+        "health": 100,
+        "active": true,
+        "x": -9.5,
+        "z": 9.604079135879886,
+        "tilt": 0
+      },
+      {
+        "index": 5,
+        "health": 100,
+        "active": true,
+        "x": 9.1,
+        "z": -0.3100000000000023,
+        "tilt": 0
+      },
+      {
+        "index": 6,
+        "health": 100,
+        "active": true,
+        "x": -89.5,
+        "z": 16.904333649761952,
+        "tilt": 0
+      },
+      {
+        "index": 7,
+        "health": 100,
+        "active": true,
+        "x": 9.5,
+        "z": 49.001203122735035,
+        "tilt": 0
+      },
+      {
+        "index": 8,
+        "health": 100,
+        "active": true,
+        "x": 70.5,
+        "z": 32.039388538012304,
+        "tilt": 0
+      }
+    ],
+    "contacts": {
+      "player": 0,
+      "traffic": 0,
+      "speedBefore": 0,
+      "speedAfter": 0
+    },
+    "pedestrians": 9,
+    "vehicles": 14,
+    "officers": 0,
+    "response": "Patrol",
+    "longTasks": 2,
+    "longestTaskMs": 169
+  }
+}

@@ -76,6 +76,7 @@ export function Hud({
           {t.hit ? "×" : "+"}
         </div>
       )}
+      {t.defeated && <small className="down-feedback">Down</small>}
       <div className="compass">
         {
           ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][

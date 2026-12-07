@@ -59,7 +59,8 @@ export class Dispatch {
     unit.group.rotation.z = 0.25;
     if (!unit.health) {
       unit.delay = 8;
-      unit.group.rotation.z = 1.46;
+      unit.group.rotation.order = "YXZ";
+      unit.fall.begin();
     }
     return true;
   }
@@ -90,6 +91,7 @@ export class Dispatch {
         continue;
       }
       if (o.delay > 0) {
+        o.fall.advance(dt);
         o.delay -= dt;
         if (o.delay <= 0) o.group.visible = false;
         continue;
@@ -104,6 +106,7 @@ export class Dispatch {
           p.z + (i % 2 ? 1 : -1) * (22 + i * 2),
         );
         o.group.visible = true;
+        o.group.rotation.z = 0;
         o.health = i >= 3 ? 150 : 100;
         o.cooldown = 1.6 + i * 0.32;
       }

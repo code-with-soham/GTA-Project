@@ -16,3 +16,5 @@ Entry requires proximity. Exiting requires a low speed and a free spot next to t
 
 The streaming world supplies building footprints. Physics keeps fixed colliders near the active player and retires them when a footprint leaves the simulation area. Nearby traffic uses kinematic bodies. Contact pairs identify the other vehicle when damage is applied. The engine releases Rapier, render and input resources on teardown.
 A fixed Rapier half-space supports the entire district and parked cars after the player walks away. The world edge returns the player to land. Swimming, interior stairs and sloped terrain need dedicated playable content.
+
+Living pedestrians within 65 m get a kinematic Rapier capsule. The walking controller and vehicle-exit queries see those capsules. Combat obstruction queries skip them and test the actor hit volumes. Vehicle sweeps track continuous contact per vehicle. The game applies damage, a bounded speed reduction and nearby reactions. Solver impulses between cars and pedestrian capsules are disabled to keep a kinematic actor from launching the car. Defeat, distance and restore retire the corresponding capsule.

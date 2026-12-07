@@ -59,6 +59,19 @@
   text-shadow: 0 0 3px #111;
   pointer-events: none;
 }
+.down-feedback {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 16px);
+  transform: translateX(-50%);
+  font:
+    600 12px "Barlow",
+    sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffd1a4;
+  text-shadow: 0 1px 3px #141414;
+}
 .reticle.hit {
   color: #ffb277;
 }
@@ -171,7 +184,7 @@
 }
 .menu-pair .menu-button {
   font-size: 13px;
-  white-space:nowrap;
+  white-space: nowrap;
   gap: 7px;
   padding: 0 10px;
 }

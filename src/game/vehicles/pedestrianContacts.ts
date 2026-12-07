@@ -18,16 +18,26 @@ interface PedestrianTarget {
 }
 
 function segmentIntersectsBox(
-  ax: number, az: number, bx: number, bz: number, hx: number, hz: number,
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+  hx: number,
+  hz: number,
 ) {
-  let lo = 0, hi = 1;
-  for (const [a, b, h] of [[ax, bx, hx], [az, bz, hz]]) {
+  let lo = 0,
+    hi = 1;
+  for (const [a, b, h] of [
+    [ax, bx, hx],
+    [az, bz, hz],
+  ]) {
     const delta = b - a;
     if (Math.abs(delta) < 1e-8) {
       if (Math.abs(a) > h) return false;
       continue;
     }
-    const t1 = (-h - a) / delta, t2 = (h - a) / delta;
+    const t1 = (-h - a) / delta,
+      t2 = (h - a) / delta;
     lo = Math.max(lo, Math.min(t1, t2));
     hi = Math.min(hi, Math.max(t1, t2));
     if (lo > hi) return false;
@@ -57,18 +67,32 @@ export class PedestrianContacts {
       const t = target.position;
       if (Math.abs(t.y - to.y) > 1.1) continue;
       const local = (pose: Pose, yaw: number) => {
-        const dx = t.x - pose.x, dz = t.z - pose.z;
-        const cos = Math.cos(yaw), sin = Math.sin(yaw);
+        const dx = t.x - pose.x,
+          dz = t.z - pose.z;
+        const cos = Math.cos(yaw),
+          sin = Math.sin(yaw);
         return { x: dx * cos - dz * sin, z: dx * sin + dz * cos };
       };
       const end = local(to, to.yaw);
-      if (Math.abs(end.x) <= hx && Math.abs(end.z) <= hz) next.add(target.index);
-      if (speed < 2 || this.touching.has(target.index)) continue;
+      // Ignore a stationary overlap until the vehicle actually moves.
+      const touching = this.touching.has(target.index);
+      if (speed < 0.15 && !touching) continue;
+      if (
+        Math.abs(end.x) <= hx + 0.06 &&
+        Math.abs(end.z) <= hz + 0.06 &&
+        touching
+      )
+        next.add(target.index);
+      if (touching) continue;
       const swept = [from.yaw, to.yaw].some((yaw) => {
-        const a = local(from, yaw), b = local(to, yaw);
+        const a = local(from, yaw),
+          b = local(to, yaw);
         return segmentIntersectsBox(a.x, a.z, b.x, b.z, hx, hz);
       });
-      if (swept) hits.push(target.index);
+      if (swept) {
+        hits.push(target.index);
+        next.add(target.index);
+      }
     }
     this.touching = next;
     return hits;

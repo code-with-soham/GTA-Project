@@ -10,3 +10,7 @@ The draw-distance and vegetation budgets follow the caller's quality setting. Th
 
 The shipped slice uses a vertex-colored sky, a directional sun, hemisphere lighting, filmic tone mapping, instanced surf, repeated asphalt grain and a preallocated distant skyline. Photo-based HDR environments, advanced water reflections and volumetric effects remain on the roadmap.
 
+## Phase 1 camera and impact review
+
+The shoulder offset moves the camera eye while converging four metres ahead of the original focus. The simulation refreshes the camera direction on attack input. Impact markers and a brief defeat label supplement the existing pooled line and spark. The local comparison captures show the pedestrian lying on the crossing, witness movement, the avatar silhouette, front vehicle view and pursuit HUD. Current silhouettes and facades are still visibly simplified. [Rendered comparison](GAMEPLAY_BUGS.md)
+
